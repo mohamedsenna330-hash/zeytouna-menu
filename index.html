@@ -108,6 +108,46 @@ section.closed .cl{display:inline}section.closed .item{opacity:.55}
 #rcom{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:400 16px/1.4 Jost,system-ui,sans-serif;margin-top:6px}
 #rsend{display:block;text-align:center;background:#25D366;color:#10260f;text-decoration:none;font-weight:500;padding:12px 18px;border-radius:24px;margin-top:12px}
 .hide{display:none!important}
+/* ===== Christmas & New Year layer (auto-off after 7 Jan 2027) ===== */
+@keyframes xtw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes xsw{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes xbn{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes xfl{from{left:100%}to{left:-150px}}
+@keyframes xpop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes xgl{0%,100%{text-shadow:0 0 4px #ffd98a}50%{text-shadow:0 0 14px #ffd98a,0 0 24px #ff9a3c}}
+@keyframes xcr{0%{transform:translateX(110vw)}30%,100%{transform:translateX(-70vw)}}
+.xgl{height:14px;margin:-28px -20px 10px;background:radial-gradient(circle at 10px 7px,#e74c3c 4px,transparent 5px) 0 0/40px 14px,radial-gradient(circle at 30px 7px,#2ecc71 4px,transparent 5px) 0 0/40px 14px;animation:xtw 1s infinite;position:relative}
+.xgl::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20px 7px,#f1c40f 4px,transparent 5px) 0 0/40px 14px,radial-gradient(circle at 0 7px,#3498db 4px,transparent 5px) 0 0/40px 14px;animation:xtw 1s .5s infinite}
+#xm{position:relative;max-width:420px;margin:14px auto 0;border-radius:18px;overflow:hidden;background:linear-gradient(#0b1d3a,#16365f 65%,#245a8c);color:#fff;text-align:center;padding-top:6px}
+#xm .sky{position:relative;height:62px}
+#xm .sky::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20px 15px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 38px,#fff,transparent),radial-gradient(1px 1px at 130px 12px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 52px,#fff,transparent);background-size:150px 70px;animation:xtw 2.4s infinite}
+#xm .moon{position:absolute;inset-inline-end:14px;top:4px;font-size:26px}
+#xm .fly{position:absolute;top:10px;left:100%;white-space:nowrap;font-size:26px;animation:xfl 11s linear infinite;direction:ltr}
+#xm .fly>span{display:inline-block;animation:xbn 1s ease-in-out infinite}
+#xm .fly>span:nth-child(2){animation-delay:.15s}#xm .fly>span:nth-child(3){animation-delay:.3s}
+#xm .sl{position:relative;display:inline-block}#xm .sl i{position:absolute;left:8px;top:-9px;font-style:normal;font-size:20px}
+#xm .xt{font:700 20px/1.25 "Cormorant Garamond",Georgia,serif;margin:2px 10px 8px}
+#xm .cd{display:flex;justify-content:center;gap:8px;direction:ltr}
+#xm .cd div{min-width:64px;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+#xm .cd b{display:block;font:700 28px/1 Jost,sans-serif}#xm .cd b.pop{animation:xpop .35s}
+#xm .cd i{display:block;margin-top:3px;font:normal 12px Jost,sans-serif;opacity:.85}
+#xm .xg{margin:10px 10px 0;font:600 16px/1.4 Jost,sans-serif;color:#ffd98a;animation:xgl 2s infinite}
+#xm .gr{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:6px;padding:0 10px 4px;background:linear-gradient(transparent 62%,#eef4fb 62%)}
+#xm .gr>span{font-size:34px;line-height:1;display:inline-block;animation:xbn 1.4s ease-in-out infinite}
+#xm .gr>span:nth-child(2n){animation-delay:.4s}#xm .gr>span:nth-child(3n){animation-delay:.8s}
+#xm .gr .wv{transform-origin:70% 90%;animation:xsw 1s ease-in-out infinite}
+#xm svg .b1,#xm svg .b2,#xm svg .b3{animation:xtw 1s infinite}
+#xm svg .b1{fill:#ff4d4d}#xm svg .b2{fill:#ffd93d;animation-delay:.33s}#xm svg .b3{fill:#4dc3ff;animation-delay:.66s}
+#xm svg .st{animation:xtw 1.2s infinite;opacity:1}
+#xc{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.xcr{position:fixed;bottom:84px;left:0;z-index:4;font-size:30px;pointer-events:none;white-space:nowrap;direction:ltr;animation:xcr 45s linear infinite}
+.xm section:nth-of-type(8n+1)>h2::after{content:"🎄"}.xm section:nth-of-type(8n+2)>h2::after{content:"🎅"}.xm section:nth-of-type(8n+3)>h2::after{content:"🦌"}.xm section:nth-of-type(8n+4)>h2::after{content:"⛄"}.xm section:nth-of-type(8n+5)>h2::after{content:"🎁"}.xm section:nth-of-type(8n+6)>h2::after{content:"⭐"}.xm section:nth-of-type(8n+7)>h2::after{content:"🔔"}.xm section:nth-of-type(8n)>h2::after{content:"❄️"}
+.xm section>h2::after{display:inline-block;margin-inline-start:10px;transform-origin:50% 0;animation:xsw 2.2s ease-in-out infinite}
+.xm .item:nth-child(odd){border-bottom:2px dashed #c0392b88}.xm .item:nth-child(even){border-bottom:2px dashed #27ae6088}
+.xm #bar::before{content:"";position:absolute;left:0;right:0;top:-7px;height:7px;background:repeating-linear-gradient(45deg,#c0392b 0 10px,#fff 10px 20px)}
+.xm nav a:nth-child(3n+1)::before{background:#c0392b}.xm nav a:nth-child(3n+2)::before{background:#27ae60}
+#xsb{position:fixed;inset-inline-end:12px;bottom:96px;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(11,29,58,.88);color:#fff;font-size:21px;line-height:1;cursor:pointer;animation:xbn 1.4s ease-in-out infinite}#xsb.on{animation:none}
+.xm.rm *{animation:none!important}.xm.rm #xc,.xm.rm .xcr{display:none}
 </style></head><body>
 <header><a class="brand" href="https://www.threecorners.com" target="_blank" rel="noopener"><img src="brand.jpg.jpg" alt="Three Corners Ocean View Adults Only - Zeytouna Beach - A Touch of Belgian Hospitality - www.threecorners.com"><div class="tag"><span>A Touch of Belgian Hospitality</span><em>www.threecorners.com</em></div></a>
 <div class="soc"><div class="op" id="op" style="width:100%">Your opinion matters. Share your experience with us.</div><a class="sb g" href="https://www.google.com/maps/search/?api=1&query=Zeytouna+Beach+El+Gouna" target="_blank" rel="noopener">⭐ Google Review</a><a class="sb f" href="https://www.facebook.com/share/19qvkKPQsd/" target="_blank" rel="noopener">f Facebook</a><a class="sb i" href="https://www.instagram.com/zeytounaisland" target="_blank" rel="noopener">📸 Instagram</a></div>
@@ -351,4 +391,68 @@ const LANGS=[['AR','ar',"أهلاً بك في جزيرة الزيتونة.. حي
   box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===code));applyLang(code)}
  LANGS.forEach(l=>{const b=document.createElement('button');b.type='button';b.dataset.l=l[0];b.textContent=l[0];b.addEventListener('click',()=>setL(l[0]));box.appendChild(b)});
  setL((()=>{const n=(navigator.language||'').slice(0,2).toLowerCase();return n==='ar'?'AR':n==='de'?'DE':'EN'})())})();
-</script></body></html>
+</script><script>
+(function(){
+const NY=Date.parse('2027-01-01T00:00:00+02:00'),END=Date.parse('2027-01-07T23:59:59+02:00');
+if(Date.now()>END)return;
+const H=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+H.classList.add('xm');if(RM)H.classList.add('rm');
+const L={
+AR:['العد التنازلي لاستقبال العام الجديد 2027','يوم','ساعة','دقيقة','ثانية','🎄 ميلاد مجيد وعام سعيد 🎄','🎆 كل عام وأنتم بخير.. عام 2027 سعيد! 🎆'],
+EN:['Countdown to the New Year 2027','Days','Hours','Min','Sec','🎄 Merry Christmas & Happy New Year! 🎄','🎆 Happy New Year 2027! 🎆'],
+DE:['Countdown bis zum Neuen Jahr 2027','Tage','Std','Min','Sek','🎄 Frohe Weihnachten & ein gutes neues Jahr! 🎄','🎆 Frohes neues Jahr 2027! 🎆'],
+RU:['До Нового 2027 года осталось','дн','ч','мин','сек','🎄 С Рождеством и Новым годом! 🎄','🎆 С Новым 2027 годом! 🎆'],
+FR:['Compte à rebours vers 2027','Jours','Heures','Min','Sec','🎄 Joyeux Noël et bonne année ! 🎄','🎆 Bonne année 2027 ! 🎆'],
+NL:['Aftellen naar nieuwjaar 2027','Dagen','Uur','Min','Sec','🎄 Prettige kerst en een gelukkig nieuwjaar! 🎄','🎆 Gelukkig nieuwjaar 2027! 🎆'],
+IT:['Conto alla rovescia per il 2027','Giorni','Ore','Min','Sec','🎄 Buon Natale e felice anno nuovo! 🎄','🎆 Felice anno nuovo 2027! 🎆']};
+const lang=()=>{const b=document.querySelector('#lang button[aria-pressed="true"]');const c=b&&b.dataset.l;return L[c]?c:'EN'};
+const hd=document.querySelector('header'),br=hd.querySelector('.brand');
+const gl=document.createElement('div');gl.className='xgl';gl.setAttribute('aria-hidden','true');hd.prepend(gl);
+const lights=[[50,38,1],[40,56,2],[62,58,3],[30,80,3],[52,76,1],[72,82,2],[22,104,1],[44,98,3],[64,102,1],[80,106,2]].map(p=>`<circle class="b${p[2]}" cx="${p[0]}" cy="${p[1]}" r="3.2"/>`).join('');
+const x=document.createElement('div');x.id='xm';
+x.innerHTML=`<div class="sky" aria-hidden="true"><span class="moon">🌙</span><div class="fly"><span>🦌</span><span>🦌</span><span>🦌</span><span class="sl">🛷<i>🎅</i></span></div></div>
+<div class="xt" id="xt"></div>
+<div class="cd" id="cd" role="timer"><div><b id="xd">0</b><i></i></div><div><b id="xh">00</b><i></i></div><div><b id="xn">00</b><i></i></div><div><b id="xs">00</b><i></i></div></div>
+<div class="xg" id="xg" role="status"></div>
+<div class="gr" aria-hidden="true"><span>⛄</span><span>🎁</span><svg viewBox="0 0 100 124" width="92" height="114"><rect x="44" y="108" width="12" height="14" fill="#6b4226"/><polygon points="50,46 8,110 92,110" fill="#17803d"/><polygon points="50,28 16,82 84,82" fill="#1a9446"/><polygon points="50,12 24,58 76,58" fill="#22a850"/><polygon class="st" points="50,0 53,8 62,8 55,13 58,21 50,16 42,21 45,13 38,8 47,8" fill="#ffd93d"/>${lights}</svg><span>🎁</span><span class="wv">🎅</span><span>🦌</span></div>`;
+br.after(x);
+const fx=document.createElement('div');fx.className='xcr';fx.setAttribute('aria-hidden','true');fx.textContent='🦌🦌🛷🎅';document.body.appendChild(fx);
+const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');let done=false,last=-1;
+function labels(){const l=L[lang()];x.dir=lang()==='AR'?'rtl':'ltr';$('xt').textContent=l[0];x.querySelectorAll('.cd i').forEach((e,i)=>e.textContent=l[i+1]);tick(true)}
+function tick(f){const l=L[lang()],d=NY-Date.now(),cd=$('cd');
+ if(d<=0){cd.style.display='none';$('xt').style.display='none';$('xg').textContent=l[6];if(!done){done=true;if(!f)for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.15+.17*i),innerHeight*.3),i*350)}return}
+ cd.style.display='';$('xt').style.display='';$('xg').textContent=l[5];
+ const s=Math.floor(d/1000);$('xd').textContent=Math.floor(s/86400);$('xh').textContent=p2(Math.floor(s%86400/3600));$('xn').textContent=p2(Math.floor(s%3600/60));
+ const b=$('xs');b.textContent=p2(s%60);if(s!==last){last=s;if(!RM){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}}
+const P=[],F=[],B=[],S=[];let cv,cx,W,Hh,nextFw=0,sh=null;
+function star(x,y,r){cx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.35:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill()}
+function burst(X,Y){const c='hsl('+Math.random()*360+',90%,60%)';for(let i=0;i<46;i++){const a=Math.PI*2*i/46,v=1.5+Math.random()*2.5;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+if(!RM){cv=document.createElement('canvas');cv.id='xc';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d');
+ const rs=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*r;cv.height=Hh*r;cx.setTransform(r,0,0,r,0,0)};rs();addEventListener('resize',rs);
+ const N=W<600?55:100;for(let i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*Hh,r:1.5+Math.random()*2.5,v:.4+Math.random()*.9,s:Math.random()*6});
+ const CB=['#e74c3c','#f1c40f','#2ecc71','#3498db','#e84393','#9b59b6','#ff9f43'];for(let i=0;i<(W<600?6:10);i++)B.push({x:Math.random()*W,y:Math.random()*Hh+Hh*.3,v:.5+Math.random()*.7,s:Math.random()*6,c:CB[i%7]});
+ for(let i=0;i<(W<600?12:20);i++)S.push({x:Math.random()*W,y:Math.random()*Hh,r:4+Math.random()*6,p:Math.random()*6});
+ (function loop(t){cx.clearRect(0,0,W,Hh);cx.fillStyle='#fff';cx.strokeStyle='rgba(110,140,185,.6)';cx.lineWidth=1;
+  for(const f of F){f.y+=f.v;f.s+=.02;f.x+=Math.sin(f.s)*.5;if(f.y>Hh+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill();cx.stroke()}
+  for(const s of S){s.p+=.04;cx.globalAlpha=.3+.7*Math.abs(Math.sin(s.p));cx.fillStyle='#ffc933';star(s.x,s.y,s.r)}cx.globalAlpha=1;
+  if(!sh&&Math.random()<.003)sh={x:Math.random()*W*.7,y:Math.random()*Hh*.4,l:1};
+  if(sh){sh.x+=8;sh.y+=4;sh.l-=.02;cx.strokeStyle='rgba(255,190,40,'+Math.max(sh.l,0)+')';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(sh.x,sh.y);cx.lineTo(sh.x-36,sh.y-18);cx.stroke();cx.lineWidth=1;if(sh.l<=0)sh=null}
+  for(const b of B){b.y-=b.v;b.s+=.015;if(b.y<-70){b.y=Hh+70;b.x=Math.random()*W}const X=b.x+Math.sin(b.s)*14;
+   cx.strokeStyle='rgba(120,120,120,.7)';cx.beginPath();cx.moveTo(X,b.y+19);cx.quadraticCurveTo(X+7,b.y+36,X,b.y+54);cx.stroke();
+   cx.fillStyle=b.c;cx.beginPath();cx.ellipse(X,b.y,14,18,0,0,6.3);cx.fill();cx.fillStyle='rgba(255,255,255,.45)';cx.beginPath();cx.ellipse(X-5,b.y-7,3,5,-.5,0,6.3);cx.fill()}
+  if((NY-Date.now()<=10000)&&t>nextFw){burst(W*(.1+Math.random()*.8),Hh*(.12+Math.random()*.35));nextFw=t+(NY>Date.now()?500:1800+Math.random()*1500)}
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.x+=q.vx;q.y+=q.vy;q.vx*=.985;q.vy=q.vy*.985+.04;q.l-=.014;if(q.l<=0){P.splice(i,1);continue}cx.globalAlpha=q.l;cx.fillStyle=q.c;cx.fillRect(q.x,q.y,2.6,2.6)}
+  cx.globalAlpha=1;requestAnimationFrame(loop)})(0)}
+const A=new Audio();A.src='2027.mp3';A.loop=true;A.volume=.5;A.preload='none';let mu=false;try{mu=localStorage.getItem('xmMute')==='1'}catch(e){}
+const sb=document.createElement('button');sb.type='button';sb.id='xsb';document.body.appendChild(sb);
+const su=()=>{const on=!A.paused&&!mu;sb.textContent=on?'🔊':'🔇';sb.classList.toggle('on',on);sb.setAttribute('aria-label',on?'Mute music':'Play music')};su();
+const go=()=>{if(mu||!A.paused)return;A.play().then(()=>{su();unl()}).catch(()=>{})};
+const evs=['pointerdown','touchend','keydown'],hk=e=>{if(!(e.target.closest&&e.target.closest('#xsb')))go()},unl=()=>evs.forEach(v=>removeEventListener(v,hk,true));
+evs.forEach(v=>addEventListener(v,hk,true));
+sb.addEventListener('click',()=>{if(!A.paused){A.pause();mu=true}else{mu=false;A.play().catch(()=>{})}try{localStorage.setItem('xmMute',mu?'1':'0')}catch(e){}su()});
+A.addEventListener('play',su);A.addEventListener('pause',su);
+new MutationObserver(labels).observe($('lang'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+labels();setInterval(()=>{tick();if(Date.now()>END)location.reload()},1000);
+})();
+</script>
+</body></html>
